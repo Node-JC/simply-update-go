@@ -94,8 +94,12 @@ fi
 
 # Step 2: Remove the current version of Go if it exists
 if [ -d "/usr/local/go" ]; then
-  CURRENT_V=$(go version)
-  echo "Removing current installation of ${CURRENT_V}"
+  if command -v go >/dev/null 2>&1; then
+    CURRENT_V=$(go version)
+    echo "Removing current installation of ${CURRENT_V}"
+  else
+    echo "Deleting /usr/local/go"
+  fi
   sudo rm -rf /usr/local/go
 else
   echo "No existing Go installation found."
